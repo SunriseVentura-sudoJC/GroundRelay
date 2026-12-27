@@ -1,11 +1,16 @@
 # GroundRelay
 
-> Dormant last-mile emergency relay SDK for when towers fail and satellite can’t reach.
+> GroundRelay is an open, sub-1 GHz-ready edge relay implementation for delivering verified system status and directives across isolated, network-degraded environments.
+
+
 
 **GroundRelay** is an embeddable, zero-UI relay layer built to sit quietly inside existing trusted emergency apps. It is **not** a standalone consumer chat app, and it does **not** replace Triple Zero (000), official warning systems, PLBs, UHF CB radios, or satellite relays.
 
-It fills one specific gap: **the terrestrial blind spot**—older phones without satellite hardware, indoor/vehicle users, steep terrain, dense canopy, and heavy smoke—by letting stranded devices hop tiny, structured packets locally toward any surviving cell, Wi-Fi, LoRa, HaLow, or satellite gateway.
+It fills two specific gaps:
+1. **Devices without satellite hardware** — older phones, tablets, and laptops left behind as satellite messaging rolls out to newer models.
+2. **Network-degraded environments** — indoors, vehicles, steep terrain, dense canopy, and heavy smoke where both cell towers and sky-view fail.
 
+By hopping tiny, structured packets locally toward any surviving cell, Wi-Fi, LoRa, HaLow, or satellite gateway, it keeps critical status and directives moving across the last mile.
 ## Prior Art & Design Influences
 
 **GroundRelay** stands on the shoulders of established open work and standards:
