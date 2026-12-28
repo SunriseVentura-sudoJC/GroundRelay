@@ -152,7 +152,8 @@ def upload_sos(body: RawPacketIn):
 
 @app.post("/admin/alerts")
 def issue_signed_alert(body: AlertCreateIn):
-    payload = body.text.encode("utf-8")[:90]
+    raw_text = body.text.encode("utf-8")
+    payload = raw_text[:90].decode("utf-8", errors="ignore").encode("utf-8")
     draft = Packet(
         version=1,
         msg_type=MsgType.OFFICIAL_ALERT,
