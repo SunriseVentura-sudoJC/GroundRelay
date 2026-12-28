@@ -120,6 +120,8 @@ def ingest_pulse(pulse: PulseIn):
 @app.post("/sos-upload")
 def upload_sos(body: RawPacketIn):
     try:
+        if len(body.raw_hex) > 175 * 2:
+    raise HTTPException(status_code=413, detail="RAW_HEX_OVER_LIMIT")
         raw = bytes.fromhex(body.raw_hex)
     except ValueError:
         raise HTTPException(status_code=422, detail="INVALID_HEX")
