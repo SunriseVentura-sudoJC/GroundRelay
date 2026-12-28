@@ -57,8 +57,7 @@ def _now_ms() -> int:
 
 
 def raw_ref_hash(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()[:16]
-
+    return hashlib.sha256(data).hexdigest()  # full 32 bytes (64 hex chars); slice [:16] only when printing!
 
 @dataclass(frozen=True)
 class Packet:
