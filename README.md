@@ -13,7 +13,7 @@ It fills two specific gaps:
 By hopping tiny, structured packets locally toward any surviving cell, Wi-Fi, LoRa, HaLow, or satellite gateway, it keeps critical status and directives moving across the last mile.
 ## Prior Art & Design Influences
 
-**GroundRelay** stands on the shoulders of established open work and standards:
+**GroundRelay** stands on the shoulders of established open work, protocols, and specifications:
 - **Serval Project, Bridgefy, Briar & Berty** — pioneering peer-to-peer and disaster-resilient mobile messaging.
 - **Meshtastic, MeshCore & Reticulum** — proving sub-1 GHz / LoRa store-and-forward resilience in the real world.
 - **Erlang/OTP & the Actor Model** — isolated state, message passing, and supervised fault recovery.
