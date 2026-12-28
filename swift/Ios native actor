@@ -1,0 +1,22 @@
+public struct AuditEvent: Sendable {
+    public let tsMs: Int64
+    public let actor: String
+    public let outcome: String
+    public let reasonCode: String
+    public let refHash: String   // SHA-256[:8] hex, zero PII
+    public let followUp: String
+}
+
+public actor AuditSink {
+    private var ring: [AuditEvent] = []
+    private let capacity: Int
+
+    public init(capacity: Int = 512) { self.capacity = capacity }
+
+    public func record(_ event: AuditEvent) {
+        if ring.count >= capacity { ring.removeFirst() } // bounded O(1)-intent ring
+        ring.append(event)
+    }
+
+    public func snapshot() -> [AuditEvent] { ring }
+}
