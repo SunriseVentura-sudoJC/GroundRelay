@@ -1,0 +1,6 @@
+Radio bytes ─► PacketCodec.decode ─► CryptoActor.verify ─► StoreActor.acceptIfNew
+                                                                │
+                                            ┌───────────────────┴───────────────────┐
+                                            ▼                                       ▼
+                                  ttl > 0 ? forward via radio           UplinkActor.flushQueue
+                                  (same signature & refHash!)           (when link exists)
