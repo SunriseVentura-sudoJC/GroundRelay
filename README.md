@@ -46,11 +46,9 @@ Honest engineering status matters more than polished claims.
 2. **Computationally correct and bounded at scale.** Uniform 85–175 byte frames, fixed-cap O(1) deduplication, priority-preserving shedding (routine traffic yields to `LIFE_SAFETY`), jittered exponential backoff, and crypto-agility for future post-quantum upgrades.
 3. **Reference of truth, zero blame.** Every dropped, rejected, malformed, or deferred interaction emits an immutable `AuditEvent` carrying a SHA-256 `ref_hash`, a factual `reason_code`, and a concrete `follow_up`—with zero PII and no attribution of blame to devices or people.
 
----
-
-================================================================================================
+--
+                        
                          GroundRelay v0.1.1 — Architecture Overview
-================================================================================================
 
      [ SOVEREIGN TRUST HIERARCHY (Out-of-Band; Agency-Owned — Zero Founder Lock-In) ]
      ┌──────────────────────────────────────────────────────────────────────────────┐
@@ -100,12 +98,16 @@ Honest engineering status matters more than polished claims.
                                                                         ▼ AuditExporter
                                                           [ /audit | Sentry | OTel ]
 
-------------------------------------------------------------------------------------------------
+
+
+  
+  
+  
   WIRE ENVELOPE (v0x01, Big-Endian, 85–175 B):
   [ver:1B][type:1B][ttl:1B][prio:1B][msg_id:8B][ts:4B][hint:4B][len:1B][payload:0..90B][sig:64B]
                      ▲
                      └── mutable per hop; EXCLUDED from signed_bytes & 32-B SHA-256 ref_hash
-------------------------------------------------------------------------------------------------
+
 ### What It Is Not
 - Not a social network or freeform citizen chat tool.
 - Not able to bypass iOS/Android OS radio restrictions (background throttling is measured and reported honestly).
